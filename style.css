@@ -118,36 +118,36 @@ a {
     max-width: 1200px;
     width: 100%;
 }
-
 .ring {
     position: relative;
-    width: 280px; /* Base size */
-    height: 280px;
-    border-radius: 50%;
-    border: 5px solid #0ff; /* Bright cyan ring */
+    width: 280px;   /* Base size */
+    height: 280px;  /* Must match width for circle */
+    border-radius: 50%;  /* Perfect circle */
+    border: 5px solid #0ff;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6); /* Stronger cyan glow */
-    animation: rotateRing 20s linear infinite; /* Slower rotation */
-    flex-shrink: 0; /* Prevent shrinking on smaller screens */
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    flex-shrink: 0;
+    animation: rotateRing 60s linear infinite; /* Slow rotation */
 }
 
-/* Wrapper for tech icons to allow counter-rotation */
+/* Rotate all icons around the ring */
 .tech-icons-wrapper {
     position: absolute;
     width: 100%;
     height: 100%;
     top: 0;
     left: 0;
-    z-index: 1; /* Icons behind the image */
-    animation: counterRotate 20s linear infinite; /* Counter-rotate with the ring */
+    animation: rotateIcons 20s linear infinite; /* Orbit effect */
+    transform-origin: center center; /* Spin around the center */
+    animation: backwards;
 }
 
 /* Ensure the image is in the middle and layered above icons */
 .center-image {
     width: 150px; /* Base image size */
-    height: 150px;
+    height: 100px;
     border-radius: 50%;
     overflow: hidden;
     display: flex;
@@ -158,7 +158,8 @@ a {
     box-shadow: 0 0 20px rgba(0, 255, 255, 0.6); /* Cyan glow for image */
     position: relative; /* Needed for z-index to work */
     z-index: 2; /* HIGHER Z-INDEX: Image appears on top */
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    
+    
 }
 
 .center-image:hover {
